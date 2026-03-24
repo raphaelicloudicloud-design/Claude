@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 05 – Se Movimentar</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    background: #0F2218;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Dynamic diagonal background */
+  .diagonal {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, #0F2218 0%, #1C3D2A 50%, #0F2218 100%);
+  }
+
+  /* Energetic lines */
+  .energy-lines {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+  }
+
+  .e-line {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(100, 220, 130, 0.15), transparent);
+    transform-origin: left center;
+  }
+
+  /* Big number bg */
+  .bg-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Arial', sans-serif;
+    font-size: 480px;
+    font-weight: 900;
+    color: rgba(100, 220, 130, 0.025);
+    letter-spacing: -20px;
+    line-height: 1;
+    user-select: none;
+  }
+
+  /* Right accent bar */
+  .accent-bar {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 8px;
+    background: linear-gradient(to bottom, #64DC82, #3D8C50, #64DC82);
+  }
+
+  /* Content layout */
+  .content {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 100px 80px 80px;
+  }
+
+  /* Top section */
+  .top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .label {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #64DC82;
+  }
+
+  .step-tag {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(100, 220, 130, 0.4);
+    padding: 8px 16px;
+    border: 1px solid rgba(100, 220, 130, 0.2);
+    border-radius: 100px;
+  }
+
+  /* Center headline */
+  .headline-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headline {
+    font-size: 100px;
+    font-weight: 400;
+    line-height: 0.95;
+    color: #F0FFF4;
+    letter-spacing: -2px;
+    margin-bottom: 40px;
+  }
+  .headline em {
+    font-style: italic;
+    color: #64DC82;
+  }
+
+  .sub {
+    font-family: 'Arial', sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(200, 240, 210, 0.6);
+    max-width: 540px;
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: flex;
+    gap: 0;
+  }
+
+  .stat-item {
+    flex: 1;
+    padding: 36px 40px;
+    border-top: 1px solid rgba(100, 220, 130, 0.15);
+    position: relative;
+  }
+  .stat-item::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 30%; bottom: 30%;
+    width: 1px;
+    background: rgba(100, 220, 130, 0.1);
+  }
+  .stat-item:last-child::after { display: none; }
+
+  .stat-value {
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1;
+    color: #64DC82;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+  }
+
+  .stat-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: rgba(200, 240, 210, 0.5);
+    letter-spacing: 0.5px;
+  }
+
+  /* Bottom row */
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .handle {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(100,220,130,0.3);
+  }
+
+  .counter {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(100,220,130,0.25);
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="diagonal"></div>
+
+  <!-- Energy lines -->
+  <div class="energy-lines">
+    <div class="e-line" style="top:15%;left:0;right:0;"></div>
+    <div class="e-line" style="top:32%;left:0;right:0;opacity:0.5"></div>
+    <div class="e-line" style="top:65%;left:0;right:0;opacity:0.7"></div>
+    <div class="e-line" style="top:82%;left:0;right:0;opacity:0.4"></div>
+  </div>
+
+  <!-- Background number -->
+  <div class="bg-number">04</div>
+
+  <!-- Accent bar -->
+  <div class="accent-bar"></div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <div class="top-section">
+      <div class="label">Hábito 04</div>
+      <div class="step-tag">04 de 06</div>
+    </div>
+
+    <div class="headline-section">
+      <div class="headline">Se<br><em>movi-<br>mentar.</em></div>
+      <div class="sub">
+        Movimento não precisa ser academia. Qualquer atividade física que você goze já é um ganho real para o seu corpo e mente.
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-value">30<span style="font-size:30px">min</span></div>
+        <div class="stat-label">por dia já<br>fazem diferença</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">3–5<span style="font-size:30px">x</span></div>
+        <div class="stat-label">por semana<br>é a meta mínima</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">∞</div>
+        <div class="stat-label">benefícios para<br>corpo e mente</div>
+      </div>
+    </div>
+
+    <div class="bottom-row">
+      <div class="handle">@dra.gabimunhoz</div>
+      <div class="counter">04 / 06</div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

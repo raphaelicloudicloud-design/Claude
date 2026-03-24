@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide 01 – Capa</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+    background: #F5F0E8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    background: #F5F0E8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Decorative circles */
+  .circle-top-right {
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 460px; height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #C5A882, #A07850);
+    opacity: 0.18;
+  }
+  .circle-bottom-left {
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 70% 70%, #3D5A47, #2A3D30);
+    opacity: 0.14;
+  }
+  .circle-mid {
+    position: absolute;
+    top: 50%; left: -60px;
+    transform: translateY(-50%);
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 2px solid #3D5A47;
+    opacity: 0.12;
+  }
+
+  /* Thin lines decoration */
+  .line-top {
+    position: absolute;
+    top: 72px; left: 72px; right: 72px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #3D5A47 30%, #3D5A47 70%, transparent);
+    opacity: 0.3;
+  }
+  .line-bottom {
+    position: absolute;
+    bottom: 72px; left: 72px; right: 72px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #3D5A47 30%, #3D5A47 70%, transparent);
+    opacity: 0.3;
+  }
+
+  /* Dot grid top-left */
+  .dot-grid {
+    position: absolute;
+    top: 90px; left: 90px;
+    display: grid;
+    grid-template-columns: repeat(5, 10px);
+    gap: 12px;
+    opacity: 0.2;
+  }
+  .dot-grid span {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: #3D5A47;
+    display: block;
+  }
+
+  /* Dot grid bottom-right */
+  .dot-grid-br {
+    position: absolute;
+    bottom: 90px; right: 90px;
+    display: grid;
+    grid-template-columns: repeat(5, 10px);
+    gap: 12px;
+    opacity: 0.2;
+  }
+  .dot-grid-br span {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: #C5863A;
+    display: block;
+  }
+
+  /* Leaf SVG decoration */
+  .leaf-top-right {
+    position: absolute;
+    top: 110px; right: 110px;
+    opacity: 0.18;
+  }
+  .leaf-bottom-left {
+    position: absolute;
+    bottom: 100px; left: 90px;
+    opacity: 0.15;
+    transform: rotate(180deg);
+  }
+
+  /* Content */
+  .content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 110px;
+  }
+
+  .tag {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #C5863A;
+    margin-bottom: 40px;
+  }
+
+  .divider-top {
+    width: 40px;
+    height: 2px;
+    background: #C5863A;
+    margin: 0 auto 40px;
+  }
+
+  .headline {
+    font-size: 68px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #1E2D24;
+    letter-spacing: -1px;
+    margin-bottom: 48px;
+  }
+
+  .headline em {
+    font-style: italic;
+    color: #3D5A47;
+  }
+
+  .subtext {
+    font-family: 'Arial', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #5A5A4A;
+    max-width: 580px;
+    margin-bottom: 60px;
+  }
+
+  .divider-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+  .divider-row .line-h {
+    width: 60px; height: 1px;
+    background: #3D5A47;
+    opacity: 0.5;
+  }
+  .divider-row .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #C5863A;
+  }
+
+  .handle {
+    font-family: 'Arial', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #3D5A47;
+    opacity: 0.7;
+  }
+
+  /* Swipe indicator */
+  .swipe {
+    position: absolute;
+    bottom: 92px;
+    right: 92px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #3D5A47;
+    opacity: 0.5;
+    z-index: 10;
+  }
+  .swipe-arrow {
+    width: 24px;
+    height: 1px;
+    background: #3D5A47;
+    position: relative;
+  }
+  .swipe-arrow::after {
+    content: '';
+    position: absolute;
+    right: 0; top: -3px;
+    border: solid #3D5A47;
+    border-width: 0 1px 1px 0;
+    display: inline-block;
+    padding: 3px;
+    transform: rotate(-45deg);
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <!-- Background decorations -->
+  <div class="circle-top-right"></div>
+  <div class="circle-bottom-left"></div>
+  <div class="circle-mid"></div>
+  <div class="line-top"></div>
+  <div class="line-bottom"></div>
+
+  <!-- Dot grids -->
+  <div class="dot-grid">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="dot-grid-br">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Leaf decorations -->
+  <svg class="leaf-top-right" width="160" height="160" viewBox="0 0 160 160">
+    <path d="M80 10 C120 10, 150 40, 150 80 C150 120, 120 150, 80 150 C80 150, 30 120, 30 80 C30 40, 60 10, 80 10Z" fill="#3D5A47"/>
+    <line x1="80" y1="10" x2="80" y2="150" stroke="#F5F0E8" stroke-width="1.5"/>
+    <line x1="80" y1="50" x2="120" y2="70" stroke="#F5F0E8" stroke-width="1" opacity="0.7"/>
+    <line x1="80" y1="70" x2="115" y2="90" stroke="#F5F0E8" stroke-width="1" opacity="0.7"/>
+    <line x1="80" y1="90" x2="110" y2="110" stroke="#F5F0E8" stroke-width="1" opacity="0.7"/>
+    <line x1="80" y1="50" x2="40" y2="70" stroke="#F5F0E8" stroke-width="1" opacity="0.7"/>
+    <line x1="80" y1="70" x2="45" y2="90" stroke="#F5F0E8" stroke-width="1" opacity="0.7"/>
+    <line x1="80" y1="90" x2="50" y2="110" stroke="#F5F0E8" stroke-width="1" opacity="0.7"/>
+  </svg>
+
+  <svg class="leaf-bottom-left" width="120" height="120" viewBox="0 0 160 160">
+    <path d="M80 10 C120 10, 150 40, 150 80 C150 120, 120 150, 80 150 C80 150, 30 120, 30 80 C30 40, 60 10, 80 10Z" fill="#C5863A"/>
+    <line x1="80" y1="10" x2="80" y2="150" stroke="#F5F0E8" stroke-width="1.5"/>
+  </svg>
+
+  <!-- Main content -->
+  <div class="content">
+    <div class="tag">Saúde &amp; Bem-estar</div>
+    <div class="divider-top"></div>
+    <div class="headline">
+      O resultado<br>que você busca<br>começa em <em>decisões<br>simples.</em>
+    </div>
+    <div class="subtext">
+      Cinco hábitos que transformam a sua saúde — sem complicar.
+    </div>
+    <div class="divider-row">
+      <div class="line-h"></div>
+      <div class="dot"></div>
+      <div class="line-h"></div>
+    </div>
+    <div class="handle">@dra.gabimunhoz</div>
+  </div>
+
+  <!-- Swipe indicator -->
+  <div class="swipe">
+    Deslize
+    <div class="swipe-arrow"></div>
+  </div>
+
+</div>
+</body>
+</html>

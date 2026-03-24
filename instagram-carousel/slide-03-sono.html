@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 03 – Dormir Melhor</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    background: #1A1530;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Starfield */
+  .stars {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+  }
+
+  /* Moon arc */
+  .moon-wrap {
+    position: absolute;
+    top: -160px;
+    right: -80px;
+    width: 500px;
+    height: 500px;
+  }
+  .moon-outer {
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #4A3F7A, #2A2050);
+    position: relative;
+    overflow: hidden;
+  }
+  .moon-shadow {
+    position: absolute;
+    top: -30px; left: 80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: #1A1530;
+  }
+  .moon-glow {
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(180,160,255,0.08), transparent 60%);
+  }
+
+  /* Purple gradient bands */
+  .band-1 {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 420px;
+    background: linear-gradient(to top, #2A1F4A 0%, transparent 100%);
+  }
+
+  /* Content */
+  .content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    height: 100%;
+  }
+
+  /* Left */
+  .left-col {
+    width: 460px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px 72px;
+  }
+
+  .step-number {
+    font-family: 'Arial', sans-serif;
+    font-size: 140px;
+    font-weight: 900;
+    color: rgba(180, 160, 255, 0.05);
+    line-height: 1;
+    letter-spacing: -4px;
+    margin-bottom: -20px;
+  }
+
+  .label {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #B4A0FF;
+    margin-bottom: 18px;
+  }
+
+  .title {
+    font-size: 80px;
+    font-weight: 400;
+    line-height: 1.0;
+    color: #F0ECF8;
+    margin-bottom: 32px;
+  }
+  .title em {
+    font-style: italic;
+    color: #B4A0FF;
+  }
+
+  .body-text {
+    font-family: 'Arial', sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(220, 210, 255, 0.6);
+    max-width: 340px;
+    margin-bottom: 48px;
+  }
+
+  .handle {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(180,160,255,0.35);
+  }
+
+  /* Right */
+  .right-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 80px 72px 80px 40px;
+    gap: 18px;
+  }
+
+  .card {
+    background: rgba(180, 160, 255, 0.06);
+    border: 1px solid rgba(180, 160, 255, 0.12);
+    border-radius: 18px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(180,160,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+  }
+
+  .card-content {}
+  .card-title {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #B4A0FF;
+    margin-bottom: 6px;
+  }
+  .card-text {
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: rgba(220, 210, 255, 0.7);
+  }
+
+  /* Counter */
+  .counter {
+    position: absolute;
+    bottom: 72px;
+    right: 72px;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(180,160,255,0.3);
+    z-index: 20;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <!-- Stars -->
+  <div class="stars">
+    <div class="star" style="width:2px;height:2px;top:15%;left:10%;opacity:0.7"></div>
+    <div class="star" style="width:3px;height:3px;top:22%;left:25%;opacity:0.5"></div>
+    <div class="star" style="width:2px;height:2px;top:8%;left:40%;opacity:0.8"></div>
+    <div class="star" style="width:2px;height:2px;top:35%;left:18%;opacity:0.4"></div>
+    <div class="star" style="width:3px;height:3px;top:12%;left:55%;opacity:0.6"></div>
+    <div class="star" style="width:2px;height:2px;top:28%;left:70%;opacity:0.5"></div>
+    <div class="star" style="width:2px;height:2px;top:5%;left:75%;opacity:0.7"></div>
+    <div class="star" style="width:2px;height:2px;top:18%;left:85%;opacity:0.4"></div>
+    <div class="star" style="width:3px;height:3px;top:40%;left:60%;opacity:0.3"></div>
+    <div class="star" style="width:2px;height:2px;top:30%;left:45%;opacity:0.5"></div>
+    <div class="star" style="width:2px;height:2px;top:50%;left:8%;opacity:0.6"></div>
+    <div class="star" style="width:2px;height:2px;top:45%;left:30%;opacity:0.3"></div>
+  </div>
+
+  <!-- Moon -->
+  <div class="moon-wrap">
+    <div class="moon-outer">
+      <div class="moon-shadow"></div>
+    </div>
+  </div>
+  <div class="moon-glow"></div>
+
+  <!-- Background bands -->
+  <div class="band-1"></div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="left-col">
+      <div class="step-number">02</div>
+      <div class="label">Hábito 02</div>
+      <div class="title">Dormir<br><em>melhor.</em></div>
+      <div class="body-text">
+        O sono é quando o corpo repara, regula hormônios e consolida memória. Sem ele, nenhum esforço diurno se sustenta.
+      </div>
+      <div class="handle">@dra.gabimunhoz</div>
+    </div>
+
+    <div class="right-col">
+      <div class="card">
+        <div class="card-icon">🌙</div>
+        <div class="card-content">
+          <div class="card-title">Ritual noturno</div>
+          <div class="card-text">Desligue as telas 1h antes de dormir e dim as luzes da casa</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏰</div>
+        <div class="card-content">
+          <div class="card-title">Horário consistente</div>
+          <div class="card-text">Durma e acorde no mesmo horário, mesmo nos fins de semana</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌡️</div>
+        <div class="card-content">
+          <div class="card-title">Ambiente ideal</div>
+          <div class="card-text">Quarto fresco (18–20°C), escuro e silencioso favorece o sono profundo</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <div class="card-content">
+          <div class="card-title">Meta de qualidade</div>
+          <div class="card-text">7 a 9 horas por noite para adultos saudáveis</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="counter">02 / 06</div>
+</div>
+</body>
+</html>

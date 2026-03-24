@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carrossel Instagram – dra.gabimunhoz</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1A1A1A;
+    font-family: 'Arial', sans-serif;
+    padding: 40px;
+  }
+  h1 {
+    color: #ccc;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  p.sub {
+    color: #555;
+    font-size: 13px;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 50px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .slide-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .slide-num {
+    color: #444;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  iframe {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: none;
+    border-radius: 12px;
+    transform-origin: top left;
+    display: block;
+  }
+  .iframe-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 12px;
+    position: relative;
+  }
+  .iframe-container iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1080px;
+    height: 1080px;
+    transform-origin: top left;
+    border-radius: 0;
+  }
+  .note {
+    color: #444;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 40px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+  }
+
+  script { display: none; }
+</style>
+</head>
+<body>
+<h1>Instagram Carousel</h1>
+<p class="sub">dra.gabimunhoz · 6 slides · 1080 × 1080 px</p>
+
+<div class="grid">
+  <div class="slide-wrap">
+    <div class="slide-num">01 — Capa</div>
+    <div class="iframe-container" id="c1">
+      <iframe src="slide-01-capa.html" scrolling="no"></iframe>
+    </div>
+  </div>
+  <div class="slide-wrap">
+    <div class="slide-num">02 — Beber Mais Água</div>
+    <div class="iframe-container" id="c2">
+      <iframe src="slide-02-agua.html" scrolling="no"></iframe>
+    </div>
+  </div>
+  <div class="slide-wrap">
+    <div class="slide-num">03 — Dormir Melhor</div>
+    <div class="iframe-container" id="c3">
+      <iframe src="slide-03-sono.html" scrolling="no"></iframe>
+    </div>
+  </div>
+  <div class="slide-wrap">
+    <div class="slide-num">04 — Comer com Atenção</div>
+    <div class="iframe-container" id="c4">
+      <iframe src="slide-04-alimentacao.html" scrolling="no"></iframe>
+    </div>
+  </div>
+  <div class="slide-wrap">
+    <div class="slide-num">05 — Se Movimentar</div>
+    <div class="iframe-container" id="c5">
+      <iframe src="slide-05-movimento.html" scrolling="no"></iframe>
+    </div>
+  </div>
+  <div class="slide-wrap">
+    <div class="slide-num">06 — Ter Constância</div>
+    <div class="iframe-container" id="c6">
+      <iframe src="slide-06-constancia.html" scrolling="no"></iframe>
+    </div>
+  </div>
+  <div class="slide-wrap" style="grid-column: 2">
+    <div class="slide-num">07 — CTA Final</div>
+    <div class="iframe-container" id="c7">
+      <iframe src="slide-07-cta.html" scrolling="no"></iframe>
+    </div>
+  </div>
+</div>
+
+<p class="note">
+  Para exportar: abra cada slide individualmente no browser · ajuste zoom para 100% · use Print → Save as PDF ou screenshot<br>
+  Dimensão nativa: 1080 × 1080 px (Instagram Square)
+</p>
+
+<script>
+  // Scale iframes to fit their containers
+  function scaleIframes() {
+    document.querySelectorAll('.iframe-container').forEach(container => {
+      const width = container.offsetWidth;
+      const scale = width / 1080;
+      const iframe = container.querySelector('iframe');
+      if (iframe) {
+        iframe.style.transform = `scale(${scale})`;
+      }
+    });
+  }
+  scaleIframes();
+  window.addEventListener('resize', scaleIframes);
+</script>
+</body>
+</html>

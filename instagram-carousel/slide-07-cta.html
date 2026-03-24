@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 07 – CTA Final</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    background: #F5F0E8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Background large circle */
+  .bg-circle {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 860px; height: 860px;
+    border-radius: 50%;
+    border: 1px solid rgba(60, 90, 70, 0.1);
+  }
+  .bg-circle-2 {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 720px; height: 720px;
+    border-radius: 50%;
+    border: 1px solid rgba(60, 90, 70, 0.07);
+  }
+
+  /* Filled arc top */
+  .arc-fill {
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 100%, rgba(60,90,70,0.09), transparent 60%);
+  }
+
+  /* Leaf group top-left */
+  .leaf-group {
+    position: absolute;
+    top: 70px; left: 70px;
+    opacity: 0.2;
+  }
+
+  /* Leaf group bottom-right */
+  .leaf-group-br {
+    position: absolute;
+    bottom: 70px; right: 70px;
+    opacity: 0.15;
+    transform: rotate(180deg);
+  }
+
+  /* Dot grid corners */
+  .dot-grid {
+    position: absolute;
+    display: grid;
+    gap: 11px;
+  }
+  .dot-grid span {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: #3D5A47;
+    display: block;
+  }
+  .dg-tr {
+    top: 80px; right: 80px;
+    grid-template-columns: repeat(4, 11px);
+    opacity: 0.15;
+  }
+  .dg-bl {
+    bottom: 80px; left: 80px;
+    grid-template-columns: repeat(4, 11px);
+    opacity: 0.12;
+  }
+
+  /* Horizontal rule */
+  .h-rule {
+    position: absolute;
+    top: 50%; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(60,90,70,0.08) 30%, rgba(60,90,70,0.08) 70%, transparent);
+    transform: translateY(-50%);
+  }
+
+  /* Content */
+  .content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 120px;
+  }
+
+  /* Summary pills */
+  .summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 60px;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 100px;
+    background: rgba(60, 90, 70, 0.08);
+    border: 1px solid rgba(60, 90, 70, 0.15);
+    font-family: 'Arial', sans-serif;
+    font-size: 14px;
+    color: #3D5A47;
+    font-weight: 600;
+  }
+  .pill .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #C5863A;
+  }
+
+  .headline {
+    font-size: 72px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #1E2D24;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+  }
+  .headline em {
+    font-style: italic;
+    color: #3D5A47;
+  }
+
+  .subtext {
+    font-family: 'Arial', sans-serif;
+    font-size: 20px;
+    line-height: 1.7;
+    color: #6B6B5A;
+    max-width: 620px;
+    margin-bottom: 60px;
+  }
+
+  /* CTA Button */
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 48px;
+    border-radius: 100px;
+    background: #3D5A47;
+    margin-bottom: 48px;
+  }
+
+  .cta-text {
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #F5F0E8;
+  }
+
+  .cta-arrow {
+    width: 28px; height: 1px;
+    background: rgba(245,240,232,0.7);
+    position: relative;
+  }
+  .cta-arrow::after {
+    content: '';
+    position: absolute;
+    right: 0; top: -3px;
+    border: solid rgba(245,240,232,0.7);
+    border-width: 0 1px 1px 0;
+    display: inline-block;
+    padding: 3px;
+    transform: rotate(-45deg);
+  }
+
+  .divider-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .divider-row .l { width: 60px; height: 1px; background: rgba(60,90,70,0.2); }
+  .divider-row .d { width: 5px; height: 5px; border-radius: 50%; background: #C5863A; }
+
+  .profile-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .profile-name {
+    font-family: 'Arial', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #3D5A47;
+  }
+
+  .profile-desc {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: rgba(60,90,70,0.5);
+  }
+
+  .verified {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: #1877F2;
+    margin-left: 6px;
+    position: relative;
+    vertical-align: middle;
+    top: -1px;
+  }
+  .verified::after {
+    content: '✓';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 9px;
+    font-weight: 900;
+  }
+
+  /* Slide counter */
+  .counter {
+    position: absolute;
+    bottom: 72px;
+    right: 80px;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(60,90,70,0.2);
+    z-index: 20;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="bg-circle"></div>
+  <div class="bg-circle-2"></div>
+  <div class="arc-fill"></div>
+  <div class="h-rule"></div>
+
+  <!-- Leaf groups SVG -->
+  <svg class="leaf-group" width="180" height="180" viewBox="0 0 180 180">
+    <ellipse cx="90" cy="90" rx="60" ry="30" fill="#3D5A47" transform="rotate(-30 90 90)"/>
+    <line x1="90" y1="65" x2="90" y2="115" stroke="#F5F0E8" stroke-width="1" transform="rotate(-30 90 90)"/>
+    <ellipse cx="130" cy="70" rx="45" ry="22" fill="#C5863A" transform="rotate(20 130 70)"/>
+    <line x1="130" y1="50" x2="130" y2="90" stroke="#F5F0E8" stroke-width="1" transform="rotate(20 130 70)"/>
+  </svg>
+  <svg class="leaf-group-br" width="160" height="160" viewBox="0 0 180 180">
+    <ellipse cx="90" cy="90" rx="60" ry="28" fill="#3D5A47" transform="rotate(15 90 90)"/>
+    <line x1="90" y1="65" x2="90" y2="115" stroke="#F5F0E8" stroke-width="1" transform="rotate(15 90 90)"/>
+    <ellipse cx="50" cy="110" rx="40" ry="20" fill="#C5863A" transform="rotate(-25 50 110)"/>
+  </svg>
+
+  <!-- Dot grids -->
+  <div class="dot-grid dg-tr">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="dot-grid dg-bl">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="content">
+
+    <!-- Summary pills -->
+    <div class="summary-row">
+      <div class="pill"><div class="dot"></div>Água</div>
+      <div class="pill"><div class="dot"></div>Sono</div>
+      <div class="pill"><div class="dot"></div>Alimentação</div>
+      <div class="pill"><div class="dot"></div>Movimento</div>
+      <div class="pill"><div class="dot"></div>Constância</div>
+    </div>
+
+    <div class="headline">
+      Cinco hábitos.<br>Uma <em>nova versão</em><br>de você.
+    </div>
+
+    <div class="subtext">
+      Salve este carrossel e comece hoje com apenas um deles. O resto vem naturalmente.
+    </div>
+
+    <div class="cta-btn">
+      <div class="cta-text">Salvar &amp; compartilhar</div>
+      <div class="cta-arrow"></div>
+    </div>
+
+    <div class="divider-row">
+      <div class="l"></div>
+      <div class="d"></div>
+      <div class="l"></div>
+    </div>
+
+    <div class="profile-row">
+      <div class="profile-name">@dra.gabimunhoz <span class="verified"></span></div>
+      <div class="profile-desc">Médica · Saúde &amp; Qualidade de Vida</div>
+    </div>
+
+  </div>
+
+  <div class="counter">06 / 06</div>
+</div>
+</body>
+</html>

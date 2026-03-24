@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 02 – Beber Mais Água</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    background: #1C3A4A;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* Left panel */
+  .left-panel {
+    width: 420px;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    background: #162E3B;
+  }
+
+  /* Ripple circles on left panel */
+  .ripple {
+    position: absolute;
+    bottom: -40px;
+    left: -40px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(120, 200, 230, 0.15);
+  }
+  .ripple-1 { width: 220px; height: 220px; }
+  .ripple-2 { width: 340px; height: 340px; }
+  .ripple-3 { width: 460px; height: 460px; }
+
+  .step-number {
+    font-family: 'Arial', sans-serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(120, 200, 230, 0.06);
+    line-height: 1;
+    position: absolute;
+    top: 60px;
+    left: 50px;
+    letter-spacing: -4px;
+  }
+
+  .icon-wrap {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: rgba(120, 200, 230, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .label {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #78C8E6;
+    margin-bottom: 20px;
+    position: relative; z-index: 2;
+  }
+
+  .title {
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #F0F8FF;
+    margin-bottom: 30px;
+    position: relative; z-index: 2;
+  }
+
+  .title em {
+    font-style: italic;
+    color: #78C8E6;
+  }
+
+  .divider-line {
+    width: 40px;
+    height: 2px;
+    background: #78C8E6;
+    margin-bottom: 28px;
+    position: relative; z-index: 2;
+  }
+
+  .handle {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(240, 248, 255, 0.3);
+    position: absolute;
+    bottom: 72px;
+    left: 60px;
+  }
+
+  /* Right panel */
+  .right-panel {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 70px;
+  }
+
+  /* Decorative water drops / circles */
+  .water-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+  }
+  .water-circle-1 {
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, rgba(120,200,230,0.12), transparent 70%);
+  }
+  .water-circle-2 {
+    position: absolute;
+    bottom: 60px; right: 60px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    border: 1px solid rgba(120,200,230,0.2);
+  }
+
+  /* Dot accent */
+  .dot-accent {
+    position: absolute;
+    top: 80px; right: 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 8px);
+    gap: 10px;
+    opacity: 0.25;
+  }
+  .dot-accent span {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: #78C8E6;
+    display: block;
+  }
+
+  .fact-card {
+    background: rgba(120, 200, 230, 0.07);
+    border: 1px solid rgba(120, 200, 230, 0.15);
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .fact-title {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #78C8E6;
+    margin-bottom: 16px;
+  }
+
+  .fact-text {
+    font-size: 22px;
+    line-height: 1.6;
+    color: #D0E8F5;
+    font-weight: 400;
+  }
+
+  .tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative; z-index: 2;
+  }
+
+  .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .tip-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #78C8E6;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .tip-text {
+    font-family: 'Arial', sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(208, 232, 245, 0.75);
+  }
+
+  /* Slide counter */
+  .counter {
+    position: absolute;
+    bottom: 72px;
+    right: 72px;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(120,200,230,0.4);
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <!-- Left panel -->
+  <div class="left-panel">
+    <div class="ripple ripple-1"></div>
+    <div class="ripple ripple-2"></div>
+    <div class="ripple ripple-3"></div>
+
+    <div class="step-number">01</div>
+
+    <div class="icon-wrap">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+        <path d="M19 4 C19 4, 8 16, 8 24 C8 30.6 13 36 19 36 C25 36 30 30.6 30 24 C30 16 19 4 19 4Z" fill="#78C8E6" opacity="0.9"/>
+        <path d="M19 14 C19 14, 13 20, 13 24 C13 27.3 15.7 30 19 30" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="label">Hábito 01</div>
+    <div class="title">Beber<br>mais<br><em>água.</em></div>
+    <div class="divider-line"></div>
+
+    <div class="handle">@dra.gabimunhoz</div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="right-panel">
+    <div class="water-bg">
+      <div class="water-circle-1"></div>
+      <div class="water-circle-2"></div>
+    </div>
+
+    <div class="dot-accent">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="fact-card">
+      <div class="fact-title">Por que importa</div>
+      <div class="fact-text">A hidratação adequada regula o metabolismo, melhora a disposição e reduz a fome emocional.</div>
+    </div>
+
+    <div class="tips-list">
+      <div class="tip-item">
+        <div class="tip-dot"></div>
+        <div class="tip-text">Comece o dia com um copo de água antes do café</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-dot"></div>
+        <div class="tip-text">Meta: 35 ml por kg de peso corporal por dia</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-dot"></div>
+        <div class="tip-text">Use uma garrafinha visível como lembrete constante</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-dot"></div>
+        <div class="tip-text">Adicione limão ou hortelã para tornar mais agradável</div>
+      </div>
+    </div>
+
+    <div class="counter">01 / 06</div>
+  </div>
+
+</div>
+</body>
+</html>

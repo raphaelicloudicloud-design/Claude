@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Slide 06 – Ter Constância</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Georgia', serif;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    background: #2C1810;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Warm glow */
+  .glow-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, rgba(220, 140, 60, 0.12), transparent 70%);
+  }
+
+  /* Corner arcs */
+  .arc {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(220, 140, 60, 0.1);
+  }
+  .arc-1 { width: 300px; height: 300px; top: -150px; left: -150px; }
+  .arc-2 { width: 500px; height: 500px; top: -250px; left: -250px; }
+  .arc-3 { width: 300px; height: 300px; bottom: -150px; right: -150px; }
+  .arc-4 { width: 500px; height: 500px; bottom: -250px; right: -250px; }
+
+  /* Top & Bottom thin lines */
+  .frame-line-top {
+    position: absolute;
+    top: 64px; left: 64px; right: 64px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(220,140,60,0.3) 20%, rgba(220,140,60,0.3) 80%, transparent);
+  }
+  .frame-line-bottom {
+    position: absolute;
+    bottom: 64px; left: 64px; right: 64px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(220,140,60,0.3) 20%, rgba(220,140,60,0.3) 80%, transparent);
+  }
+  .frame-corner {
+    position: absolute;
+    width: 24px; height: 24px;
+  }
+  .frame-corner::before, .frame-corner::after {
+    content: '';
+    position: absolute;
+    background: rgba(220,140,60,0.4);
+  }
+  .frame-corner::before { width: 100%; height: 1px; top: 0; left: 0; }
+  .frame-corner::after { height: 100%; width: 1px; top: 0; left: 0; }
+
+  .fc-tl { top: 64px; left: 64px; }
+  .fc-tr { top: 64px; right: 64px; transform: scaleX(-1); }
+  .fc-bl { bottom: 64px; left: 64px; transform: scaleY(-1); }
+  .fc-br { bottom: 64px; right: 64px; transform: scale(-1); }
+
+  /* Dot pattern bottom */
+  .dots-bottom {
+    position: absolute;
+    bottom: 90px; left: 50%; transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .dot-nav {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(220,140,60,0.25);
+  }
+  .dot-nav.active {
+    background: #DC8C3C;
+    width: 24px;
+    border-radius: 3px;
+  }
+
+  /* Content */
+  .content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 120px;
+  }
+
+  .label {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #DC8C3C;
+    margin-bottom: 36px;
+  }
+
+  /* Flame icon via CSS */
+  .flame-wrap {
+    margin-bottom: 44px;
+  }
+
+  .title {
+    font-size: 96px;
+    font-weight: 400;
+    line-height: 0.95;
+    color: #FFF5EC;
+    letter-spacing: -2px;
+    margin-bottom: 50px;
+  }
+  .title em {
+    font-style: italic;
+    color: #DC8C3C;
+  }
+
+  .quote-bar {
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(to bottom, #DC8C3C, transparent);
+    margin: 0 auto 36px;
+  }
+
+  .quote {
+    font-size: 26px;
+    font-style: italic;
+    line-height: 1.5;
+    color: rgba(255, 235, 200, 0.75);
+    max-width: 680px;
+    margin-bottom: 52px;
+  }
+
+  .streak-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 52px;
+  }
+
+  .streak-box {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .streak-box.filled {
+    background: rgba(220, 140, 60, 0.25);
+    border: 1px solid rgba(220, 140, 60, 0.4);
+  }
+  .streak-box.empty {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .streak-box.today {
+    background: #DC8C3C;
+    border: none;
+    box-shadow: 0 0 20px rgba(220,140,60,0.4);
+  }
+
+  .check {
+    color: #DC8C3C;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .check-white {
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .streak-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(220, 180, 120, 0.5);
+    margin-left: 8px;
+  }
+
+  .handle {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(220, 180, 120, 0.3);
+  }
+
+  .counter {
+    position: absolute;
+    bottom: 72px;
+    right: 80px;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(220,140,60,0.25);
+    z-index: 20;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+
+  <div class="glow-center"></div>
+  <div class="arc arc-1"></div>
+  <div class="arc arc-2"></div>
+  <div class="arc arc-3"></div>
+  <div class="arc arc-4"></div>
+
+  <div class="frame-line-top"></div>
+  <div class="frame-line-bottom"></div>
+  <div class="frame-corner fc-tl"></div>
+  <div class="frame-corner fc-tr"></div>
+  <div class="frame-corner fc-bl"></div>
+  <div class="frame-corner fc-br"></div>
+
+  <div class="content">
+    <div class="label">Hábito 05 · O mais importante</div>
+
+    <div class="flame-wrap">
+      <svg width="60" height="72" viewBox="0 0 60 72" fill="none">
+        <path d="M30 4 C30 4, 44 18, 44 32 C44 38, 40 42, 35 44 C38 36, 34 28, 30 24 C30 24, 28 34, 22 38 C18 42, 16 48, 20 54 C14 50, 10 44, 10 36 C10 22, 22 10, 30 4Z" fill="#DC8C3C" opacity="0.9"/>
+        <path d="M30 30 C30 30, 36 38, 36 46 C36 52, 33 56, 30 58 C27 56, 24 52, 24 46 C24 38, 30 30, 30 30Z" fill="#FFF5EC" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <div class="title">Ter<br><em>constância.</em></div>
+
+    <div class="quote-bar"></div>
+
+    <div class="quote">
+      "Não é sobre ser perfeito todos os dias.<br>É sobre voltar toda vez que você para."
+    </div>
+
+    <div class="streak-row">
+      <div class="streak-box filled"><span class="check">✓</span></div>
+      <div class="streak-box filled"><span class="check">✓</span></div>
+      <div class="streak-box filled"><span class="check">✓</span></div>
+      <div class="streak-box filled"><span class="check">✓</span></div>
+      <div class="streak-box filled"><span class="check">✓</span></div>
+      <div class="streak-box today"><span class="check-white">✓</span></div>
+      <div class="streak-box empty"></div>
+      <div class="streak-label">6 dias seguidos</div>
+    </div>
+
+    <div class="handle">@dra.gabimunhoz</div>
+  </div>
+
+  <div class="dots-bottom">
+    <div class="dot-nav"></div>
+    <div class="dot-nav"></div>
+    <div class="dot-nav"></div>
+    <div class="dot-nav"></div>
+    <div class="dot-nav active"></div>
+    <div class="dot-nav"></div>
+  </div>
+
+  <div class="counter">05 / 06</div>
+</div>
+</body>
+</html>
